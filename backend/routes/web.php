@@ -43,6 +43,9 @@ foreach ([
 }
 
 // Old name-picker variants (random-name-picker-princess, -spanish, -mexican, -strong-female, …) -> the name picker wheel
+// /page/blog duplicated /blog
+Route::permanentRedirect('/page/blog', '/blog');
+
 Route::get('/random-name-picker-{variant}', fn () => redirect('/', 301))->where('variant', '.*');
 
 // Old WordPress blog posts lived at the root with an emoji at the end, e.g.

@@ -123,7 +123,7 @@ class SpaController extends Controller
             $meta['title'] = "Wheel Gallery | {$site}";
         }
         if ($path === '') {
-            $ssr = ['Random Name Picker Wheel – Spin to Pick a Winner', '<p>'.e($meta['description']).'</p>'];
+            $ssr = ['Random Name Picker Wheel – Spin to Pick a Winner', $this->homeContent($meta['description'])];
         }
 
         $e = fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -138,7 +138,12 @@ class SpaController extends Controller
             '<meta property="og:description" content="'.$e($meta['description']).'">',
             '<meta property="og:url" content="'.$e($meta['canonical']).'">',
             $meta['image'] ? '<meta property="og:image" content="'.$e($meta['image']).'">' : null,
+            $meta['image'] && str_ends_with($meta['image'], '/brand/og-image.jpg') ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : null,
+            $meta['image'] ? '<meta property="og:image:alt" content="'.$e($site.' – spin the wheel to pick a random winner').'">' : null,
             '<meta name="twitter:card" content="summary_large_image">',
+            '<meta name="twitter:title" content="'.$e($meta['title']).'">',
+            '<meta name="twitter:description" content="'.$e($meta['description']).'">',
+            $meta['image'] ? '<meta name="twitter:image" content="'.$e($meta['image']).'">' : null,
             '<meta name="theme-color" content="'.$e($s['primary_color'] ?? '#5546c9').'">',
             $favicon ? '<link rel="icon" href="'.$e($favicon).'">' : null,
             $favicon ? '<link rel="apple-touch-icon" href="'.$e($favicon).'">' : null,
@@ -258,6 +263,17 @@ class SpaController extends Controller
             $graph[] = $app;
         }
 
+        if ($path !== '' && $meta['robots'] === 'index,follow') {
+            $crumbs = [['Home', $base.'/']];
+            if (str_starts_with($path, 'blog/')) {
+                $crumbs[] = ['Blog', $base.'/blog'];
+            }
+            $crumbs[] = [trim(preg_replace('/\s*\|.*$/', '', $meta['title'])), $meta['canonical']];
+            $graph[] = [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => array_map(fn ($c, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1]], $crumbs, array_keys($crumbs)),
+            ];
+        }
         if ($faq = $this->faqSchema($content, $meta['canonical'])) {
             $graph[] = $faq;
         }
@@ -277,6 +293,7 @@ class SpaController extends Controller
             $tools = ToolPreset::where('is_active', true)->get(['slug', 'name'])
                 ->map(fn ($t) => '<a href="/'.e($t->slug).'">'.e($t->name).'</a>');
             $pages = Page::where('is_published', true)->get(['slug', 'title'])
+                ->reject(fn ($p) => $p->slug === 'blog') // the blog lives at /blog, linked separately
                 ->map(fn ($p) => '<a href="/page/'.e($p->slug).'">'.e($p->title).'</a>');
 
             return '<nav aria-label="Tools"><a href="/">Name Picker Wheel</a> · <a href="/team-picker">Team Picker</a> · <a href="/polling-wheel">Polling Wheel</a> · '
@@ -327,5 +344,34 @@ class SpaController extends Controller
                 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $p[1]],
             ], array_slice($pairs, 0, 10)),
         ];
+    }
+
+    /**
+     * Readable home page text for crawlers – the same sections the React page shows under the wheel
+     * (InfoCards.jsx), so search engines see real content, not only the canvas.
+     */
+    private function homeContent(string $intro): string
+    {
+        return '<p>'.e($intro).'</p>'
+            .'<h2>What is the wheel spinner for?</h2><p>People find new uses for the wheel every day. A few favourites:</p><ul>'
+            .'<li>Teachers: pick which student answers next, form groups or choose the next topic.</li>'
+            .'<li>Shops and brands: draw the winner of a giveaway or a lucky-customer prize live.</li>'
+            .'<li>Events and webinars: choose a lucky winner among attendees.</li>'
+            .'<li>Teams at work: decide who speaks first in stand-up or who presents next.</li>'
+            .'<li>Parties and game nights: decide who goes first, truth or dare, or the next challenge.</li></ul>'
+            .'<h2>Wheel features</h2><ul>'
+            .'<li><strong>Weighted entries:</strong> make some slices bigger and more likely in Advanced mode.</li>'
+            .'<li><strong>Multiple wheels:</strong> run several wheels side by side and spin them together.</li>'
+            .'<li><strong>Images:</strong> add pictures to entries, the centre of the wheel or the background.</li>'
+            .'<li><strong>Sounds and confetti:</strong> ticking, drum roll, applause, fanfare and more.</li>'
+            .'<li><strong>Share links:</strong> create a short link anyone can open and spin.</li>'
+            .'<li><strong>Team picker:</strong> split names into random teams or groups with the <a href="/team-picker">Team Picker</a>.</li>'
+            .'<li><strong>API and embedding:</strong> put a wheel on your own site or stream.</li></ul>'
+            .'<h2>How to use the wheel spinner</h2><p>Type your entries in the box next to the wheel, one per line. Click the wheel to spin and get a random winner. Use Customize at the top of the page to change colours, sounds and spin time.</p>'
+            .'<h2>Frequently asked questions</h2>'
+            .'<h3>How does the wheel pick a result?</h3><p>Every result comes from your browser’s built-in secure random number generator (the Web Crypto API). Each entry’s chance matches its share of the wheel, so equal entries have equal chances.</p>'
+            .'<h3>Why did the same name win twice?</h3><p>Each spin is independent, like flipping a coin, so the same result can come up again. To avoid repeats, remove the winner after each spin.</p>'
+            .'<h3>Can I use the wheel in OBS or Streamlabs?</h3><p>Yes. Share your wheel, then add its stream link as a browser source in your streaming software.</p>'
+            .'<h3>Is my data private?</h3><p>The wheel you are editing stays in your browser. Nothing is uploaded unless you save it to your account or create a share link.</p>';
     }
 }

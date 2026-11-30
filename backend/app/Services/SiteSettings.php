@@ -85,7 +85,7 @@ class SiteSettings
         // SEO / tracking
         'meta_title' => ['Spin the Wheel – Random Name Picker Wheel | PickerPlay', true],
         'meta_description' => ['Spin the wheel to pick a random name, winner or decision. Free, fast, customizable wheel spinner with sounds, images, sharing and multiple wheels.', true],
-        'og_image' => ['/brand/logo.webp', true],
+        'og_image' => ['/brand/og-image.jpg', true],
         'google_analytics_id' => ['', true],
         'custom_head_html' => ['', true],
         'custom_css' => ['', true],
