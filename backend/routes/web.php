@@ -46,6 +46,30 @@ foreach ([
 // /page/blog duplicated /blog
 Route::permanentRedirect('/page/blog', '/blog');
 
+// Old .php addresses from the previous site, e.g. /about.php -> /page/about, /contact.php -> /contact
+Route::permanentRedirect('/about.php', '/page/about');
+Route::get('/{name}.php', function (string $name) {
+    $name = strtolower($name);
+    $alias = [
+        'about-us' => 'about', 'aboutus' => 'about', 'privacy-policy' => 'privacy', 'privacy' => 'privacy',
+        'terms-and-conditions' => 'terms', 'terms-conditions' => 'terms', 'terms' => 'terms', 'cookie' => 'cookie-policy',
+    ];
+    $direct = ['contact' => '/contact', 'contact-us' => '/contact', 'contactus' => '/contact', 'blog' => '/blog',
+        'home' => '/', 'index2' => '/', 'team-picker' => '/team-picker', 'gallery' => '/gallery'];
+    if (isset($direct[$name])) {
+        return redirect($direct[$name], 301);
+    }
+    $slug = $alias[$name] ?? $name;
+    if (\App\Models\Page::where('slug', $slug)->where('is_published', true)->exists()) {
+        return redirect('/page/'.$slug, 301);
+    }
+    if (\App\Models\ToolPreset::where('slug', $slug)->where('is_active', true)->exists()) {
+        return redirect('/'.$slug, 301);
+    }
+
+    return redirect('/', 301);
+})->where('name', '[A-Za-z0-9_-]+');
+
 Route::get('/random-name-picker-{variant}', fn () => redirect('/', 301))->where('variant', '.*');
 
 // Old WordPress blog posts lived at the root with an emoji at the end, e.g.
