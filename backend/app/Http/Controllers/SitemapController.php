@@ -43,7 +43,11 @@ class SitemapController extends Controller
     public function robots(): Response
     {
         $base = rtrim(config('app.url'), '/');
-        $txt = "User-agent: *\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nDisallow: /embed/\n\nSitemap: {$base}/sitemap.xml\n";
+        // Google's AdSense and ads crawlers may read every page (AdSense needs this to review and target ads)
+        $txt = "User-agent: Mediapartners-Google\nAllow: /\n\n"
+            ."User-agent: AdsBot-Google\nAllow: /\n\n"
+            ."User-agent: *\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nDisallow: /embed/\n\n"
+            ."Sitemap: {$base}/sitemap.xml\n";
 
         return response($txt, 200, ['Content-Type' => 'text/plain']);
     }
