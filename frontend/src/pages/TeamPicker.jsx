@@ -37,7 +37,7 @@ function TeamContent({ onTryExample }) {
       <section className="tp-intro">
         <h2>{t('Team Picker – Random Team Generator')} | {name}</h2>
         <p className="tp-lead">{t('Tired of “that’s not fair!” and 10 minutes wasted picking teams?')}</p>
-        <p>{t('Paste your list of names and split it into fair, random teams in one click. No sign-up, no install, 100% free. Also known as a random group generator, team randomizer or team picker wheel, it is the fastest way to make unbiased teams for games, classrooms, work projects and events.')}</p>
+        <p>{t('Paste your list of names and split it into fair, random teams in one click. No sign-up, no install, completely free. Also known as a random group generator, team randomizer or team picker wheel, it is a quick way to make fair random teams for games, classrooms, work projects and events.')}</p>
       </section>
       <section className="info-grid tp-info">
         <Card title={t('How to split a list of names into teams')}>
@@ -73,6 +73,60 @@ function TeamContent({ onTryExample }) {
           <p className="muted">{t('Each label is spread evenly across all teams, and team sizes never differ by more than one person.')}</p>
         </Card>
 
+        <Card title={t('How many teams should I make?')}>
+          <p>{t('A quick guide for common group sizes:')}</p>
+          <ul>
+            <li>{t('10 people: 2 teams of 5, or 5 pairs')}</li>
+            <li>{t('12 people: 3 teams of 4, or 4 teams of 3')}</li>
+            <li>{t('20 people: 4 teams of 5, or 5 teams of 4')}</li>
+            <li>{t('24 people: 4 teams of 6, 6 teams of 4, or 8 teams of 3')}</li>
+            <li>{t('30 people: 5 teams of 6, 6 teams of 5, or 10 teams of 3')}</li>
+          </ul>
+          <p className="muted">{t('If the numbers don’t divide evenly, some teams get one extra person – for example 25 people in 4 teams become 7, 6, 6 and 6.')}</p>
+        </Card>
+
+        <Card title={t('Random teams vs captains picking players')}>
+          <p>{t('When captains take turns choosing, the same people are always picked last, friends stick together and it takes ages. Random teams are quicker and kinder: nobody is left standing at the end, groups mix people who don’t usually work together, and the result is easy to accept because nobody chose it. If you still want captains, let the tool pick a random leader for each team.')}</p>
+        </Card>
+
+        <Card title={t('Ideas for classrooms')}>
+          <ul>
+            <li>{t('Project groups that change every term so students meet new classmates.')}</li>
+            <li>{t('Reading or lab partners with “Members per team” set to 2.')}</li>
+            <li>{t('Quiz teams for review games, balanced by a label such as reading level.')}</li>
+            <li>{t('A random spokesperson for each group to report back to the class.')}</li>
+          </ul>
+        </Card>
+
+        <Card title={t('Ideas for work and events')}>
+          <ul>
+            <li>{t('Breakout rooms for workshops and online meetings.')}</li>
+            <li>{t('Hackathon and project squads that mix departments.')}</li>
+            <li>{t('Table groups for conferences, training days and team-building.')}</li>
+            <li>{t('Lunch-buddy or coffee pairings to help new starters meet people.')}</li>
+          </ul>
+        </Card>
+
+        <Card title={t('Tips for sports and games')}>
+          <p>{t('For football, cricket, basketball or quiz nights, add a skill label after each name – for example “Arjun, A” for strong players and “Meera, B” for newer ones – and tick “Balance teams by label”. Each team gets a similar mix. Shuffle again between rounds to keep games fresh, and let the tool pick a captain for each side.')}</p>
+        </Card>
+
+        <Card title={t('Fun team name ideas')}>
+          <p>{t('Tick “Custom team names” and paste a few of these, one per line:')}</p>
+          <ul className="tp-checks">
+            <li>{t('Colours: Red Rockets, Blue Comets, Green Giants, Golden Eagles')}</li>
+            <li>{t('Animals: Tigers, Falcons, Dolphins, Pandas, Wolves')}</li>
+            <li>{t('Space: Astronauts, Shooting Stars, Galaxy Gang, Moonwalkers')}</li>
+            <li>{t('Office: Deadline Dodgers, Coffee Crew, Spreadsheet Stars')}</li>
+            <li>{t('Quiz night: Quizzly Bears, Know-It-Owls, The Brainstormers')}</li>
+          </ul>
+          <p className="muted">{t('Can’t agree on a name? Put the ideas on the wheel and spin for it.')}</p>
+        </Card>
+
+        <Card title={t('Pick players from a bigger list')}>
+          <p>{t('Have 25 people but only need 10 players? Set “Use only” to 10 and the tool first picks 10 names at random, then splits them into teams. It is handy for substitutes, limited spots on a trip or choosing who joins this week’s activity.')}</p>
+        </Card>
+
         <Card title={t('Export and share results instantly')}>
           <ul>
             <li>{t('Copy the teams and paste them into WhatsApp, email, docs or slides.')}</li>
@@ -91,6 +145,9 @@ function TeamContent({ onTryExample }) {
           <details><summary>{t('Can I make random pairs?')}</summary><p>{t('Yes – switch to “Members per team” and set it to 2.')}</p></details>
           <details><summary>{t('Can I use only some of the names?')}</summary><p>{t('Yes – set “Use only” to pick a random subset, e.g. 10 players out of 25.')}</p></details>
           <details><summary>{t('Can I rename the teams?')}</summary><p>{t('Tick “Custom team names” and type one name per line, e.g. Red, Blue, Green.')}</p></details>
+          <details><summary>{t('Can I shuffle again?')}</summary><p>{t('Yes – press Start generating again for a completely new random draw.')}</p></details>
+          <details><summary>{t('Is my list saved?')}</summary><p>{t('Your names and settings are remembered in this browser, so they are still there next time. Press Reset to go back to the default list.')}</p></details>
+          <details><summary>{t('Does the team picker work on phones?')}</summary><p>{t('Yes. It works in any modern browser on phones, tablets and computers, with nothing to install.')}</p></details>
         </Card>
 
         <Card title={t('Prefer a spinning wheel?')}>

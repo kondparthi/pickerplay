@@ -90,6 +90,70 @@ export default function InfoCards() {
         </p>
       </Card>
 
+      <Card title={t('Ready-made wheels for every decision')}>
+        <p>{t('Not every choice is about names. Open a wheel that is already set up and spin in one click:')}</p>
+        <ul>
+          <li><Link to="/yes-no-wheel">{t('Yes or No Wheel')}</Link> – {t('a quick answer when you are stuck on a simple choice.')}</li>
+          <li><Link to="/number-picker">{t('Random Number Generator')}</Link> – {t('raffle tickets, seat numbers and maths games.')}</li>
+          <li><Link to="/team-picker">{t('Team Picker')}</Link> – {t('split a list of names into fair random teams or groups.')}</li>
+          <li><Link to="/polling-wheel">{t('Polling Wheel')}</Link> – {t('let a group vote from their phones and watch the results live.')}</li>
+          <li><Link to="/truth-or-dare-wheel">{t('Truth or Dare Wheel')}</Link> – {t('family-friendly questions and dares for parties.')}</li>
+          <li><Link to="/what-to-eat-wheel">{t('What Should I Eat Wheel')}</Link> – {t('end the daily “what’s for dinner?” debate.')}</li>
+        </ul>
+      </Card>
+
+      <Card title={t('Random name picker for classrooms')}>
+        <p>{t('Teachers use the wheel to choose who answers next, so every student has an equal chance and stays ready. Paste your class list once, save the wheel, and press Remove after each pick until everyone has had a turn. You can also assign weekly classroom jobs, choose presentation order or split the class into groups with the Team Picker. First names or initials are enough – the list stays in your browser unless you save or share it.')}</p>
+        <Link to="/blog/random-name-picker-for-teachers">{t('20 classroom ideas')}</Link>
+      </Card>
+
+      <Card title={t('Tips for a fair giveaway or raffle')}>
+        <ol>
+          <li>{t('Clean the list first: remove duplicates and entries that broke your rules.')}</li>
+          <li>{t('Show the full list on screen before you spin.')}</li>
+          <li>{t('Spin live – on a stream, a video call or a screen recording.')}</li>
+          <li>{t('Press Remove after each winner if one person can only win once.')}</li>
+          <li>{t('Share the wheel link so everyone can see which entries were included.')}</li>
+        </ol>
+        <Link to="/blog/random-giveaway-winner-picker">{t('Giveaway guide')}</Link>
+      </Card>
+
+      <Card title={t('Why spin a wheel instead of drawing from a hat?')}>
+        <p>{t('A hat needs paper slips, can lose names and happens out of sight. An online wheel is faster and easier to trust: everyone sees every entry, the spin happens on screen, and the result is chosen by a secure random generator rather than by a hand that might peek. You can also run the same draw again next week in one click, remove winners automatically and keep a record of every result.')}</p>
+      </Card>
+
+      <Card title={t('10 ideas to try today')}>
+        <ol>
+          <li>{t('Choose who answers the next question in class.')}</li>
+          <li>{t('Pick the winner of a comment giveaway.')}</li>
+          <li>{t('Decide the order of presentations or stand-up speakers.')}</li>
+          <li>{t('Assign weekly chores at home or in a shared flat.')}</li>
+          <li>{t('Pick tonight’s film or dinner.')}</li>
+          <li>{t('Choose a challenge for a game night or live stream.')}</li>
+          <li>{t('Draw Secret Santa pairs for the office.')}</li>
+          <li>{t('Pick a random country or state for a geography quiz.')}</li>
+          <li>{t('Choose a workout or a dance move for a fitness break.')}</li>
+          <li>{t('Settle a tie with a quick yes or no.')}</li>
+        </ol>
+      </Card>
+
+      <Card title={t('Add names in seconds')}>
+        <p>{t('Copy a column from Excel or Google Sheets and paste it straight into the entries box – each line becomes a slice. Large lists can be imported directly from a Google Sheet. When the wheel is ready, save it to your free account, download it as a file, or create a share link so others can open the same wheel.')}</p>
+      </Card>
+
+      <Card title={t('Make the wheel your own')}>
+        <p>{t('Open Customize to change the colours, add a background or centre image, pick a sound and set how long the wheel spins. Add a title for your audience, switch to dark mode for streams, or go fullscreen on a projector. Need two decisions at once? Add a second wheel – for example names and tasks – and spin both together.')}</p>
+      </Card>
+
+      <Card title={t('Quick answers')}>
+        <p><strong>{t('Is it free?')}</strong> {t('Yes. Every feature of the wheel is free to use.')}</p>
+        <p><strong>{t('Do I need an account?')}</strong> {t('No. You only need a free account to save wheels and open them on another device.')}</p>
+        <p><strong>{t('Does it work on phones?')}</strong> {t('Yes. It works in any modern browser on phones, tablets, laptops and smart TVs, with nothing to install.')}</p>
+        <p><strong>{t('How many entries can I add?')}</strong> {t('As many as you need – hundreds or even thousands. Every entry keeps an equal chance, even when there are too many to show every name on the wheel.')}</p>
+        <p><strong>{t('Can the winner be removed automatically?')}</strong> {t('Yes. In Customize, turn on automatic removal and each winner leaves the wheel after the spin.')}</p>
+        <p><strong>{t('Can I put the wheel on my website?')}</strong> {t('Yes. Use Share to get embed code for your site or a stream link for OBS and Streamlabs.')}</p>
+      </Card>
+
       {showStats && (
         <Card title={`${t('Activity in')} ${stats?.year || new Date().getFullYear()}`}>
           <p className="muted">{t('Wheel spins')}</p>
