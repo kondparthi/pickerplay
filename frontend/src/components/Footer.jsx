@@ -1,24 +1,14 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../store/AppStore'
 import Icon from './Icon'
-import ToolIcon from './ToolIcon'
 import { openCookieSettings } from './CookieBanner'
 
 export default function Footer() {
   const { boot, site, openDialog, t } = useApp()
   const pages = boot.pages || []
-  const tools = boot.tools || []
   return (
     <footer className="footer">
-      {tools.length > 0 && (
-        <div className="footer-tools">
-          {tools.map((tool) => (
-            <Link key={tool.slug} to={`/${tool.slug}`}>
-              <ToolIcon icon={tool.emoji} /> {tool.name}
-            </Link>
-          ))}
-        </div>
-      )}
+      {/* Tool links row removed at the client's request (Dec 2026) – tools stay in the Pickers menu. */}
       <div className="footer-links">
         {pages.map((p) => (
           <Link key={p.slug} to={p.slug === 'blog' ? '/blog' : `/page/${p.slug}`}>
