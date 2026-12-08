@@ -74,7 +74,12 @@ class SpaController extends Controller
             if ($post) {
                 $meta['title'] = ($post->meta_title ?: $post->title)." | {$site}";
                 $meta['description'] = $post->meta_description ?: ($post->excerpt ?: Str::limit(strip_tags((string) $post->content), 155));
-                $ssr = [$post->title, (string) $post->content];
+                $pub = $post->published_at ?: $post->created_at;
+                $mod = $post->updated_at && $pub && $post->updated_at->gt($pub) ? $post->updated_at : $pub;
+                $meta['article'] = ['headline' => $post->title, 'published' => $pub?->toAtomString(), 'modified' => $mod?->toAtomString()];
+                $dates = $pub ? '<p><time datetime="'.e($pub->toAtomString()).'">Published '.e($pub->format('j M Y')).'</time>'
+                    .($mod && $mod->ne($pub) && $mod->diffInDays($pub, true) >= 1 ? ' · <time datetime="'.e($mod->toAtomString()).'">Updated '.e($mod->format('j M Y')).'</time>' : '').'</p>' : '';
+                $ssr = [$post->title, $dates.(string) $post->content];
                 if ($post->cover_image) {
                     $meta['image'] = $this->abs($post->cover_image, $base);
                 }
@@ -133,7 +138,9 @@ class SpaController extends Controller
             '<meta name="description" content="'.$e($meta['description']).'">',
             '<meta name="robots" content="'.$e($meta['robots']).'">',
             '<link rel="canonical" href="'.$e($meta['canonical']).'">',
-            '<meta property="og:type" content="website">',
+            '<meta property="og:type" content="'.(isset($meta['article']) ? 'article' : 'website').'">',
+            ! empty($meta['article']['published']) ? '<meta property="article:published_time" content="'.$e($meta['article']['published']).'">' : null,
+            ! empty($meta['article']['modified']) ? '<meta property="article:modified_time" content="'.$e($meta['article']['modified']).'">' : null,
             '<meta property="og:site_name" content="'.$e($site).'">',
             '<meta property="og:title" content="'.$e($meta['title']).'">',
             '<meta property="og:description" content="'.$e($meta['description']).'">',
@@ -262,6 +269,22 @@ class SpaController extends Controller
             $graph[] = $app;
         } elseif (! preg_match('#^(page|blog|poll)/|^(blog|gallery|contact)$#', $path) && $meta['robots'] === 'index,follow') {
             $graph[] = $app;
+        }
+
+        if (! empty($meta['article']['published'])) {
+            $graph[] = array_filter([
+                '@type' => 'BlogPosting',
+                '@id' => $meta['canonical'].'#article',
+                'headline' => $meta['article']['headline'],
+                'description' => $meta['description'],
+                'url' => $meta['canonical'],
+                'mainEntityOfPage' => $meta['canonical'],
+                'image' => $meta['image'] ?: null,
+                'datePublished' => $meta['article']['published'],
+                'dateModified' => $meta['article']['modified'],
+                'author' => ['@id' => $base.'/#organization'],
+                'publisher' => ['@id' => $base.'/#organization'],
+            ]);
         }
 
         if ($path !== '' && $meta['robots'] === 'index,follow') {
