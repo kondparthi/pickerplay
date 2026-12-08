@@ -43,6 +43,14 @@ foreach ([
 }
 
 // Old name-picker variants (random-name-picker-princess, -spanish, -mexican, -strong-female, …) -> the name picker wheel
+// Duplicate blog posts on the same topic (SEO audit 8 Dec 2026) -> one strong post per topic.
+// Also set the duplicate posts to Draft in Admin -> Blog posts so they leave the sitemap.
+Route::permanentRedirect('/blog/random-name-picker-for-teachers-20-smart-ways-to-use-it-in-class', '/blog/random-name-picker-for-teachers');
+Route::permanentRedirect('/blog/10-fun-ways-teachers-use-a-random-name-picker-in-class', '/blog/random-name-picker-for-teachers');
+Route::permanentRedirect('/blog/pick-a-random-winner-for-a-giveaway', '/blog/random-giveaway-winner-picker');
+Route::permanentRedirect('/blog/team-picker-guide-how-to-split-a-group-into-fair-teams', '/blog/split-group-into-random-teams');
+Route::get('/blog/how-to-run-a-fair-online-giveaway{rest}', fn () => redirect('/blog/random-giveaway-winner-picker', 301))->where('rest', '.*');
+
 // /page/blog duplicated /blog
 Route::permanentRedirect('/page/blog', '/blog');
 

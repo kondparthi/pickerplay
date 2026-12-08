@@ -25,7 +25,7 @@ export default function BlogPost() {
     api.get(`/posts/${slug}`)
       .then((r) => {
         setState({ post: r.data, related: r.related || [] })
-        document.title = `${r.data.meta_title || r.data.title} | ${site.site_name}`
+        { const tt = (r.data.meta_title || r.data.title || '').trim(); document.title = tt.toLowerCase().includes((site.site_name || '').toLowerCase()) ? tt : `${tt} | ${site.site_name}` }
         window.scrollTo(0, 0)
       })
       .catch(() => setState({ post: null, related: [] }))

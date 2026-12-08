@@ -61,6 +61,7 @@ class ToolPresetSeeder extends Seeder
         $pages = array_merge(require __DIR__.'/content/tools_a.php', require __DIR__.'/content/tools_b.php');
 
         $v2 = require __DIR__.'/content/presets_v2.php';
+        $guides = require __DIR__.'/content/tool_guides.php';
 
         foreach ($tools as $i => [$slug, $name, $emoji, $intro, $entries, $settings]) {
             if (isset($v2[$slug])) {
@@ -80,7 +81,8 @@ class ToolPresetSeeder extends Seeder
                 'meta_title' => $page['meta_title'] ?? "{$name} – Spin Online Free | PickerPlay",
                 'meta_description' => $page['meta_description'] ?? mb_substr($intro, 0, 155),
                 'config' => $config,
-                'content' => $page['content'] ?? $this->content($name, $intro, count($entries)),
+                'content' => ($page['content'] ?? $this->content($name, $intro, count($entries)))
+                    .(isset($guides[$slug]) ? "\n\n<!-- pp-guide-v2 -->\n".$guides[$slug] : ''),
                 'is_active' => true,
                 'show_in_menu' => true,
                 'sort_order' => ($i + 1) * 10,

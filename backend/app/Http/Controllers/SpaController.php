@@ -72,7 +72,8 @@ class SpaController extends Controller
         } elseif (preg_match('#^blog/([a-z0-9_-]+)$#i', $path, $m)) {
             $post = Post::live()->where('slug', $m[1])->first();
             if ($post) {
-                $meta['title'] = ($post->meta_title ?: $post->title)." | {$site}";
+                $t = trim($post->meta_title ?: $post->title);
+                $meta['title'] = stripos($t, $site) !== false ? $t : "{$t} | {$site}"; // no "| PickerPlay | PickerPlay"
                 $meta['description'] = $post->meta_description ?: ($post->excerpt ?: Str::limit(strip_tags((string) $post->content), 155));
                 $pub = $post->published_at ?: $post->created_at;
                 $mod = $post->updated_at && $pub && $post->updated_at->gt($pub) ? $post->updated_at : $pub;
@@ -252,20 +253,21 @@ class SpaController extends Controller
             'logo' => $logo ?: null,
             'email' => $s['contact_email'] ?? null,
         ]);
+        // A plain WebPage: Google only accepts SoftwareApplication/WebApplication markup with real
+        // ratings or reviews (aggregateRating / review), and we never publish made-up ratings.
         $app = [
-            '@type' => 'WebApplication',
+            '@type' => 'WebPage',
+            '@id' => $meta['canonical'].'#webpage',
             'name' => $path === '' ? $site.' Wheel Spinner' : preg_replace('/\s*\|.*$/', '', $meta['title']),
             'url' => $meta['canonical'],
             'description' => $meta['description'],
-            'applicationCategory' => 'UtilitiesApplication',
-            'operatingSystem' => 'Any (web browser)',
             'isAccessibleForFree' => true,
-            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'],
+            'isPartOf' => ['@id' => $base.'/#website'],
             'publisher' => ['@id' => $base.'/#organization'],
         ];
         $graph = [$org];
+        $graph[] = ['@type' => 'WebSite', '@id' => $base.'/#website', 'name' => $site, 'alternateName' => array_values(array_unique([preg_replace('/(?<=[a-z])(?=[A-Z])/', ' ', $site), parse_url($base, PHP_URL_HOST)])), 'url' => $base.'/', 'publisher' => ['@id' => $base.'/#organization']];
         if ($path === '') {
-            $graph[] = ['@type' => 'WebSite', '@id' => $base.'/#website', 'name' => $site, 'alternateName' => array_values(array_unique([preg_replace('/(?<=[a-z])(?=[A-Z])/', ' ', $site), parse_url($base, PHP_URL_HOST)])), 'url' => $base.'/', 'publisher' => ['@id' => $base.'/#organization']];
             $graph[] = $app;
         } elseif (! preg_match('#^(page|blog|poll)/|^(blog|gallery|contact)$#', $path) && $meta['robots'] === 'index,follow') {
             $graph[] = $app;
