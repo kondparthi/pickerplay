@@ -62,6 +62,8 @@ class ToolPresetSeeder extends Seeder
 
         $v2 = require __DIR__.'/content/presets_v2.php';
         $guides = require __DIR__.'/content/tool_guides.php';
+        $long = array_merge(require __DIR__.'/content/tool_guides_v3a.php', require __DIR__.'/content/tool_guides_v3b.php');
+        $more = require __DIR__.'/content/tool_guides_v3c.php';
 
         foreach ($tools as $i => [$slug, $name, $emoji, $intro, $entries, $settings]) {
             if (isset($v2[$slug])) {
@@ -82,7 +84,8 @@ class ToolPresetSeeder extends Seeder
                 'meta_description' => $page['meta_description'] ?? mb_substr($intro, 0, 155),
                 'config' => $config,
                 'content' => ($page['content'] ?? $this->content($name, $intro, count($entries)))
-                    .(isset($guides[$slug]) ? "\n\n<!-- pp-guide-v2 -->\n".$guides[$slug] : ''),
+                    .(isset($guides[$slug]) ? "\n\n<!-- pp-guide-v2 -->\n".$guides[$slug] : '')
+                    .(isset($long[$slug]) ? "\n\n<!-- pp-guide-v3 -->\n".$long[$slug].(isset($more[$slug]) ? "\n".$more[$slug] : '') : ''),
                 'is_active' => true,
                 'show_in_menu' => true,
                 'sort_order' => ($i + 1) * 10,

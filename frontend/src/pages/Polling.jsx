@@ -488,6 +488,50 @@ function PollContent() {
         <Card title={t('Fair and private')}>
           <p>{t('Each phone or computer can vote once. Only the person who created the poll has the results link, and can choose whether voters see results too. Ask for names only when you need them.')}</p>
         </Card>
+
+        <Card title={t('Write a good poll question')}>
+          <ul>
+            <li>{t('Ask one thing at a time: “Which day suits you for the team lunch?” is clearer than “When and where should we eat?”')}</li>
+            <li>{t('Keep answers short and different from each other, so people can choose in a second.')}</li>
+            <li>{t('Offer 2–6 answers. Too many choices split the votes and slow people down.')}</li>
+            <li>{t('Add a neutral option such as “No preference” when it helps people answer honestly.')}</li>
+            <li>{t('Say when the poll closes, so everyone votes in time.')}</li>
+          </ul>
+        </Card>
+
+        <Card title={t('20 poll question ideas')}>
+          <p><strong>{t('Work:')}</strong> {t('Which day for the team outing? Online or in-person meeting? Which project should we start next? Pizza or biryani for Friday lunch? How confident are you about the deadline?')}</p>
+          <p><strong>{t('School:')}</strong> {t('Did you understand today’s lesson? Which topic should we review? Which book should we read next? Quiz on Monday or Friday? Which game for the last lesson?')}</p>
+          <p><strong>{t('Clubs and events:')}</strong> {t('Which fest theme? Which T-shirt colour? Best time for practice? Which charity should we support? Who should host the next meeting?')}</p>
+          <p><strong>{t('Friends and family:')}</strong> {t('Where should we go this weekend? Which film tonight? Beach or mountains for the holiday? Which restaurant for the birthday dinner? What time should we meet?')}</p>
+        </Card>
+
+        <Card title={t('Show the poll in a meeting or class')}>
+          <p>{t('Display the QR code on a projector or share your screen on a video call. People scan it with their phone camera and vote in seconds – no app or account needed. Keep the results page open on the big screen to watch the live results wheel fill up, then spin it if two answers are tied.')}</p>
+        </Card>
+
+        <Card title={t('How the results wheel works')}>
+          <p>{t('Every answer is a slice of the results wheel, and each slice grows as votes arrive, so the most popular answer is always the biggest. You can see the exact number of votes and the percentage for each answer, download the bar chart as an image, and spin the wheel when two answers are close – a bigger slice has a bigger chance, so the spin respects how people voted while still settling a tie.')}</p>
+        </Card>
+
+        <Card title={t('Privacy tips for organisers')}>
+          <ul>
+            <li>{t('Only ask for names when you need to know who voted.')}</li>
+            <li>{t('Keep the results link to yourself if voters should not see the results.')}</li>
+            <li>{t('Avoid questions about health, money or other private topics.')}</li>
+          </ul>
+        </Card>
+
+        <Card title={t('Polling Wheel vs a show of hands')}>
+          <p>{t('A show of hands is quick, but people often follow the loudest voice or vote the way their friends do. An online poll lets everyone answer privately on their own phone at the same time, so you get a more honest result. It also works for people who join remotely, and the results are counted for you automatically.')}</p>
+        </Card>
+
+        <Card title={t('More questions')}>
+          <details><summary>{t('How many people can vote?')}</summary><p>{t('Polls work for small teams and large groups alike – share the link with as many people as you need.')}</p></details>
+          <details><summary>{t('Can voters change their answer?')}</summary><p>{t('Yes, if the poll creator ticks “Voters can change their vote”. They update their answer from the same phone or computer.')}</p></details>
+          <details><summary>{t('Do voters need an account?')}</summary><p>{t('No. Voters only need the link or the QR code.')}</p></details>
+          <details><summary>{t('Is the Polling Wheel free?')}</summary><p>{t('Yes. Creating and sharing polls is free.')}</p></details>
+        </Card>
       </section>
     </>
   )
