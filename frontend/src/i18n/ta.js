@@ -12,6 +12,8 @@ export default {
   "Wheel spinner": "சக்கரம் சுழற்றி",
   "Feedback": "கருத்து",
   "FAQ": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+  "About us": "எங்களைப் பற்றி",
+  "Contact us": "தொடர்பு கொள்ள",
   "Import Google spreadsheet": "Google விரிதாளை இறக்கு",
   "My account": "என் கணக்கு",
   "Sign in": "உள்நுழை",

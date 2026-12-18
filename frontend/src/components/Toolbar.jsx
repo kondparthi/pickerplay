@@ -70,6 +70,7 @@ export default function Toolbar({ minimal = false }) {
   const moreItems = [
     { label: t('Feedback'), icon: <Icon name="feedback" />, onClick: () => openDialog('feedback') },
     { label: t('FAQ'), icon: <Icon name="help" />, onClick: () => nav('/page/faq') },
+    { label: t('About us'), icon: <Icon name="help" />, onClick: () => nav('/page/about') },
     { label: t('Contact us'), icon: <Icon name="mail" />, onClick: () => nav('/contact') },
     { label: t('Import Google spreadsheet'), icon: <Icon name="sheet" />, onClick: wheel(() => openDialog('importSheet')) },
     { divider: true },

@@ -12,6 +12,8 @@ export default {
   "Wheel spinner": "Glücksrad",
   "Feedback": "Feedback",
   "FAQ": "FAQ",
+  "About us": "Über uns",
+  "Contact us": "Kontakt",
   "Import Google spreadsheet": "Google-Tabelle importieren",
   "My account": "Mein Konto",
   "Sign in": "Anmelden",

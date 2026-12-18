@@ -26,6 +26,28 @@ export default function CookieBanner({ preview = false, settings }) {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(() => preview || !store.get(KEY))
 
+  // EEA / UK / Switzerland: Google's certified consent message (AdSense → Privacy & messaging)
+  // handles consent there, so hide this box for those visitors to avoid two pop-ups.
+  const [googleCmp, setGoogleCmp] = useState(false)
+  useEffect(() => {
+    if (preview) return
+    let tries = 0
+    let done = false
+    const check = () => {
+      if (done) return
+      if (typeof window.__tcfapi === 'function') {
+        try {
+          window.__tcfapi('getTCData', 2, (data, ok) => {
+            if (ok && data && data.gdprApplies) { done = true; setGoogleCmp(true) }
+          })
+        } catch { /* ignore */ }
+      }
+      if (++tries < 10 && !done) setTimeout(check, 500)
+    }
+    check()
+    return () => { done = true }
+  }, [preview])
+
   useEffect(() => {
     if (preview) return
     const reopen = () => setOpen(true)
@@ -36,6 +58,7 @@ export default function CookieBanner({ preview = false, settings }) {
   if (site.cookie_enabled !== '1' && !preview) return null
   if (!preview && (pathname.startsWith('/admin') || pathname.startsWith('/embed/'))) return null
   if (!open) return null
+  if (googleCmp && !preview) return null
 
   const choose = (choice) => {
     if (preview) return

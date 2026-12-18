@@ -12,6 +12,8 @@ export default {
   "Wheel spinner": "Koło fortuny",
   "Feedback": "Opinie",
   "FAQ": "FAQ",
+  "About us": "O nas",
+  "Contact us": "Kontakt",
   "Import Google spreadsheet": "Importuj arkusz Google",
   "My account": "Moje konto",
   "Sign in": "Zaloguj się",

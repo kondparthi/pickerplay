@@ -12,6 +12,8 @@ export default {
   "Wheel spinner": "వీల్ స్పిన్నర్",
   "Feedback": "అభిప్రాయం",
   "FAQ": "తరచు ప్రశ్నలు",
+  "About us": "మా గురించి",
+  "Contact us": "సంప్రదించండి",
   "Import Google spreadsheet": "Google స్ప్రెడ్‌షీట్ దిగుమతి",
   "My account": "నా ఖాతా",
   "Sign in": "సైన్ ఇన్",

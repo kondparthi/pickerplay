@@ -12,6 +12,8 @@ export default {
   "Wheel spinner": "Ruleta",
   "Feedback": "Comentarios",
   "FAQ": "Preguntas frecuentes",
+  "About us": "Sobre nosotros",
+  "Contact us": "Contacto",
   "Import Google spreadsheet": "Importar hoja de Google",
   "My account": "Mi cuenta",
   "Sign in": "Iniciar sesión",
