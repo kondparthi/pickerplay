@@ -2,6 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      /* Self-repair: if the design files (CSS/JS) fail to load – e.g. an old cached page after a
+         deploy – reload once with a fresh copy instead of showing the plain-text version. */
+      (function () {
+        var KEY = 'pp.assetReload';
+        try { // tidy the address bar after a repair reload
+          var cur = new URL(location.href);
+          if (cur.searchParams.has('r')) { cur.searchParams.delete('r'); history.replaceState(history.state, '', cur.toString()); }
+        } catch (e) {}
+        function heal() {
+          try {
+            var last = +sessionStorage.getItem(KEY) || 0;
+            if (Date.now() - last < 60000) return; // only once a minute – never loop
+            sessionStorage.setItem(KEY, String(Date.now()));
+          } catch (e) { return; }
+          var u = new URL(location.href);
+          u.searchParams.set('r', Date.now().toString(36));
+          location.replace(u.toString());
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          var src = t && (t.src || t.href) || '';
+          if ((t.tagName === 'SCRIPT' || t.tagName === 'LINK') && src.indexOf('/spa/assets/') !== -1) heal();
+        }, true);
+        window.addEventListener('vite:preloadError', function (e) { e.preventDefault(); heal(); });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>PickerPlay – Random Name Picker Wheel</title>
             <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRZGSTLH5X"></script>
@@ -18,9 +45,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7202661321521564"
-     crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7202661321521564">
   </head>
   <body>
     <div id="root"></div>

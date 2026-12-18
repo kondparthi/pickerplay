@@ -176,7 +176,10 @@ class SpaController extends Controller
 
         $response = response($html, $status)
             ->header('Content-Type', 'text/html; charset=UTF-8')
-            ->header('Cache-Control', 'no-cache, private');
+            // Pages must never be cached by a CDN: a stale page points at old CSS/JS files
+            // that no longer exist after a deploy, which shows the unstyled text version.
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0, private')
+            ->header('CDN-Cache-Control', 'no-store');
         // Only /embed/{code} may be framed by other sites (OBS, LMS, client websites)
         if (! str_starts_with($path, 'embed/')) {
             $response->header('X-Frame-Options', 'SAMEORIGIN');
